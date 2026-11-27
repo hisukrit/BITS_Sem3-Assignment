@@ -1,0 +1,32 @@
+{
+  "correlation_matrix": {
+    "LIMIT_BAL": {
+      "LIMIT_BAL": 1.0
+    }
+  },
+  "feature_target_correlation": {
+    "LIMIT_BAL": -4.807406715958909e-17
+  },
+  "binning": {
+    "column": "LIMIT_BAL",
+    "bins": 3,
+    "default_rate_by_bin": {
+      "(-0.001, 0.2]": 0.0,
+      "(0.4, 0.6]": 1.0,
+      "(0.8, 1.0]": 0.0
+    }
+  },
+  "encoding": {
+    "one_hot_columns": [],
+    "method": "OneHotEncoder"
+  },
+  "feature_importance_top15": {
+    "LIMIT_BAL": 1.0
+  },
+  "figures": {
+    "target": "/Users/suksarkar/Documents/Sem3-BITS/API/artifacts/figures/target_distribution.png",
+    "univariate": "/Users/suksarkar/Documents/Sem3-BITS/API/artifacts/figures/univariate_feature.png",
+    "correlation_bars": "/Users/suksarkar/Documents/Sem3-BITS/API/artifacts/figures/correlation_with_target.png",
+    "importance_bars": "/Users/suksarkar/Documents/Sem3-BITS/API/artifacts/figures/feature_importance.png"
+  }
+}

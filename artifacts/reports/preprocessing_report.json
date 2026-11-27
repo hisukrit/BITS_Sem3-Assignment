@@ -1,0 +1,63 @@
+{
+  "summary_statistics": {
+    "ID": {
+      "count": 3.0,
+      "mean": 2.0,
+      "std": 1.0,
+      "min": 1.0,
+      "25%": 1.5,
+      "50%": 2.0,
+      "75%": 2.5,
+      "max": 3.0
+    },
+    "LIMIT_BAL": {
+      "count": 2.0,
+      "mean": 2000.0,
+      "std": 1414.213562373095,
+      "min": 1000.0,
+      "25%": 1500.0,
+      "50%": 2000.0,
+      "75%": 2500.0,
+      "max": 3000.0
+    },
+    "default": {
+      "count": 3.0,
+      "mean": 0.3333333333333333,
+      "std": 0.5773502691896258,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.5,
+      "max": 1.0
+    }
+  },
+  "dtypes": {
+    "ID": "int64",
+    "LIMIT_BAL": "float64",
+    "default": "int64"
+  },
+  "missing_counts": {
+    "ID": 0,
+    "LIMIT_BAL": 1,
+    "default": 0
+  },
+  "missing_total": 1,
+  "numeric_imputation_median": {
+    "LIMIT_BAL": 2000.0
+  },
+  "normalization": {
+    "method": "MinMaxScaler",
+    "columns": [
+      "LIMIT_BAL"
+    ],
+    "feature_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "standard_scaler_means_sample": {
+    "LIMIT_BAL": 2000.0
+  },
+  "processed_file": "/Users/suksarkar/Documents/Sem3-BITS/API/data/processed/processed.parquet",
+  "processed_rows": 3
+}
