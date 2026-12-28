@@ -132,7 +132,11 @@ def train_and_select(root: Path | None = None) -> Path:
                 mlflow.log_metric(key, value)
 
             _log_roc_plot(fitted, x_test, y_test, model_name)
-            mlflow.sklearn.log_model(fitted, artifact_path="model")
+            mlflow.sklearn.log_model(
+                fitted,
+                name="model",
+                serialization_format="pickle",
+            )
 
             auc = cv_metrics["cv_roc_auc_mean"]
             summary.append({"model": model_name, "cv_roc_auc_mean": auc})
