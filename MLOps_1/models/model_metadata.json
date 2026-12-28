@@ -8,7 +8,7 @@
     },
     {
       "model": "random_forest",
-      "cv_roc_auc_mean": 0.9015455558933819
+      "cv_roc_auc_mean": 0.9011936533675664
     }
   ]
 }
