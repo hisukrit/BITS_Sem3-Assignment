@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import os
 import tempfile
@@ -28,6 +29,15 @@ from src.features import logistic_regression_pipeline, random_forest_pipeline
 
 MLFLOW_EXPERIMENT = "heart-disease-classification"
 MODEL_FILENAME = "heart_pipeline.joblib"
+
+
+def default_tracking_uri(root: Path) -> str:
+    """
+    SQLite backend (MLflow 3+ blocks plain ./mlruns without MLFLOW_ALLOW_FILE_STORE).
+    Override with env MLFLOW_TRACKING_URI.
+    """
+    db_path = (root / "mlflow.db").resolve()
+    return f"sqlite:///{db_path}"
 
 
 def _cv_folds() -> int:
@@ -79,6 +89,22 @@ def _log_roc_plot(pipeline: Any, x_test: Any, y_test: np.ndarray, name: str) -> 
     Path(path).unlink(missing_ok=True)
 
 
+def _log_sklearn_model(model: Any) -> None:
+    """MLflow 2.x vs 3.x: artifact_path/name and pickle vs skops serialization."""
+    sig = inspect.signature(mlflow.sklearn.log_model)
+    params = sig.parameters
+    kwargs: dict[str, Any] = {}
+    if "name" in params:
+        kwargs["name"] = "model"
+    else:
+        kwargs["artifact_path"] = "model"
+    if "serialization_format" in params:
+        kwargs["serialization_format"] = "pickle"
+    elif "skops_trusted_types" in params:
+        kwargs["skops_trusted_types"] = ["numpy.dtype"]
+    mlflow.sklearn.log_model(model, **kwargs)
+
+
 def _holdout_metrics(
     pipeline: Any,
     x_train: Any,
@@ -99,7 +125,7 @@ def _holdout_metrics(
 
 def train_and_select(root: Path | None = None) -> Path:
     root = root or Path(__file__).resolve().parent.parent
-    tracking_uri = os.environ.get("MLFLOW_TRACKING_URI", str(root / "mlruns"))
+    tracking_uri = os.environ.get("MLFLOW_TRACKING_URI") or default_tracking_uri(root)
     mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment(MLFLOW_EXPERIMENT)
 
@@ -132,11 +158,7 @@ def train_and_select(root: Path | None = None) -> Path:
                 mlflow.log_metric(key, value)
 
             _log_roc_plot(fitted, x_test, y_test, model_name)
-            mlflow.sklearn.log_model(
-                fitted,
-                name="model",
-                serialization_format="pickle",
-            )
+            _log_sklearn_model(fitted)
 
             auc = cv_metrics["cv_roc_auc_mean"]
             summary.append({"model": model_name, "cv_roc_auc_mean": auc})

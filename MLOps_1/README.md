@@ -29,13 +29,21 @@ EDA: open `notebooks/01_eda.ipynb`.
 python -m src.train
 ```
 
-- Logs **logistic regression** and **random forest** runs to MLflow (`./mlruns`).
+- Logs **logistic regression** and **random forest** runs to MLflow (default: `./mlflow.db` SQLite store).
 - Saves the best full pipeline (preprocessing + model) to `models/heart_pipeline.joblib`.
 
 View experiments:
 
 ```bash
-mlflow ui --backend-store-uri ./mlruns
+mlflow ui --backend-store-uri sqlite:///$(pwd)/mlflow.db
+```
+
+**Lab / MLflow 3+:** pull latest `src/train.py` (SQLite store + pickle model logging). Without pull:
+
+```bash
+# tracking store
+MLFLOW_TRACKING_URI="sqlite:///$(pwd)/mlflow.db" python -m src.train
+# skops untrusted numpy.dtype — patch train.py: log_model(..., serialization_format="pickle", name="model")
 ```
 
 ## Task 5 — Tests & CI
