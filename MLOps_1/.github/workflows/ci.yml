@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-test-train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ruff lint
+        run: ruff check src api tests scripts
+
+      - name: Unit tests
+        run: pytest tests/ -v --tb=short
+
+      - name: Download data and train models
+        env:
+          CI: "true"
+          MLFLOW_TRACKING_URI: file://${{ github.workspace }}/mlruns
+        run: |
+          python scripts/download_data.py
+          python -m src.train
+
+      - name: Upload ML artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-pipeline-artifacts
+          path: |
+            models/
+            mlruns/
+            data/processed/heart_clean.csv

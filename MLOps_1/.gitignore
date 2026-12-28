@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+
+# Large or machine-local artifacts (regenerate via scripts)
+mlruns/
+.mlflow/
