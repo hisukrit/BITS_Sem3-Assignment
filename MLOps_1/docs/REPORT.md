@@ -1,7 +1,8 @@
 # Heart Disease MLOps — Technical Report
 
-**Author:** [Your Name]  
-**Course:** [Course Name / Semester 3]  
+**Name:** Sukrit Sarkar  
+**BITS ID:** 2025AB05235  
+**Course:** MLOps — Semester 3  
 **Date:** December 2026  
 **Repository:** https://github.com/hisukrit/heart-disease-mlops  
 
