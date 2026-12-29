@@ -33,11 +33,12 @@ MODEL_FILENAME = "heart_pipeline.joblib"
 
 def default_tracking_uri(root: Path) -> str:
     """
-    SQLite backend (MLflow 3+ blocks plain ./mlruns without MLFLOW_ALLOW_FILE_STORE).
-    Override with env MLFLOW_TRACKING_URI.
+    Default: local ./mlruns (works without SQLAlchemy; MLflow 3+ needs opt-in).
+    For SQLite instead: export MLFLOW_TRACKING_URI=sqlite:///$(pwd)/mlflow.db
+    and pip install 'sqlalchemy>=2.0.36' compatible with your mlflow version.
     """
-    db_path = (root / "mlflow.db").resolve()
-    return f"sqlite:///{db_path}"
+    os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
+    return str((root / "mlruns").resolve())
 
 
 def _cv_folds() -> int:

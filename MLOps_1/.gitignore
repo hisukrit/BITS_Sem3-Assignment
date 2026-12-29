@@ -14,4 +14,13 @@ build/
 
 # Large or machine-local artifacts (regenerate via scripts)
 mlruns/
+mlflow.db
 .mlflow/
+
+# Downloaded cluster CLIs (install to /usr/local/bin; do not commit)
+minikube-linux-amd64
+kind-linux-amd64
+/kubectl
+/kind
+/minikube
+.sync_remote/

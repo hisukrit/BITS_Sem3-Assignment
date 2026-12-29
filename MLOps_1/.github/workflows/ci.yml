@@ -29,7 +29,7 @@ jobs:
       - name: Download data and train models
         env:
           CI: "true"
-          MLFLOW_TRACKING_URI: file://${{ github.workspace }}/mlruns
+          MLFLOW_TRACKING_URI: sqlite:///${{ github.workspace }}/mlflow.db
         run: |
           python scripts/download_data.py
           python -m src.train
@@ -41,5 +41,6 @@ jobs:
           name: ml-pipeline-artifacts
           path: |
             models/
+            mlflow.db
             mlruns/
             data/processed/heart_clean.csv

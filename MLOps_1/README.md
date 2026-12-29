@@ -2,6 +2,24 @@
 
 Binary classifier for the [UCI Heart Disease](https://archive.ics.uci.edu/dataset/45/heart+disease) Cleveland subset, with MLflow tracking, CI/CD, and a Dockerized FastAPI service.
 
+## Keep local and GitHub `MLOps_1` in sync
+
+This folder is developed as **`MLOpd`** locally; on GitHub it lives at  
+`hisukrit/BITS_Sem3-Assignment` → **`MLOps_1/`**.
+
+```bash
+# After editing code here, copy to the assignment clone and push:
+./scripts/sync_github_mlops1.sh
+cd .sync_remote && git add MLOps_1 && git commit -m "Sync MLOps_1 from local" && git push
+```
+
+On the **lab**, always:
+
+```bash
+cd ~/workspace/BITS_Sem3-Assignment/MLOps_1
+git pull
+```
+
 ## Setup
 
 ```bash
@@ -29,22 +47,19 @@ EDA: open `notebooks/01_eda.ipynb`.
 python -m src.train
 ```
 
-- Logs **logistic regression** and **random forest** runs to MLflow (default: `./mlflow.db` SQLite store).
+- Logs **logistic regression** and **random forest** runs to MLflow (default: `./mlruns` with `MLFLOW_ALLOW_FILE_STORE`).
 - Saves the best full pipeline (preprocessing + model) to `models/heart_pipeline.joblib`.
 
 View experiments:
 
 ```bash
-mlflow ui --backend-store-uri sqlite:///$(pwd)/mlflow.db
+MLFLOW_ALLOW_FILE_STORE=true mlflow ui --host 127.0.0.1 --port 5000 --backend-store-uri ./mlruns
 ```
 
-**Lab / MLflow 3+:** pull latest `src/train.py` (SQLite store + pickle model logging). Without pull:
+**Lab venv / SQLAlchemy error:** use `./mlruns` (default in latest `train.py`) or run  
+`pip install 'sqlalchemy>=2.0.36,<2.1'` before `sqlite:///...` tracking.
 
-```bash
-# tracking store
-MLFLOW_TRACKING_URI="sqlite:///$(pwd)/mlflow.db" python -m src.train
-# skops untrusted numpy.dtype — patch train.py: log_model(..., serialization_format="pickle", name="model")
-```
+**MLflow 3 `log_model` / skops:** use `_log_sklearn_model` in `train.py` (`serialization_format="pickle"`).
 
 ## Task 5 — Tests & CI
 
@@ -54,6 +69,8 @@ pytest tests/ -v
 ```
 
 GitHub Actions workflow: `.github/workflows/ci.yml` (lint → pytest → download → train → upload artifacts).
+
+**Monorepo (`BITS_Sem3-Assignment`):** GitHub only runs workflows at the **repository root**. If this project lives in `MLOps_1/`, copy `ci-for-repo-root.yml` to `BITS_Sem3-Assignment/.github/workflows/mlops-ci.yml`, commit, and push — then **Actions** will show a green **CI** run to screenshot.
 
 ## Task 6 — API & Docker
 
